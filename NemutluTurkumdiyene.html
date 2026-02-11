@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10 Kasım Gecesi - Sonsuz Işık</title>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes titreme {
+            0% { transform: translate(0, 0); }
+            25% { transform: translate(1px, 1px); }
+            50% { transform: translate(-1px, -1px); }
+            75% { transform: translate(1px, -1px); }
+            100% { transform: translate(-1px, 1px); }
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 5px #00ff00; }
+            50% { text-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00; }
+            100% { text-shadow: 0 0 5px #00ff00; }
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #000; /* Gece siyahı */
+            color: #00ff00; /* Neon yeşili */
+            font-family: 'Share Tech Mono', monospace; /* Fütüristik yazı tipi, internet bağlantısı gerektirir */
+            /* Alternatif yerel font: 'Consolas', monospace; */
+            text-align: center;
+            overflow: hidden;
+            opacity: 0; /* Başlangıçta gizli */
+            animation: fadeIn 2s forwards; /* Sayfa yavaşça belirsin */
+        }
+
+        .metin {
+            font-size: 28px;
+            font-weight: normal;
+            margin-bottom: 15px;
+            animation: glow 3s infinite alternate; /* Hafif bir yeşil parıltı */
+        }
+
+        .saat {
+            font-size: 80px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px #00ff00, 0 0 25px #00ff00;
+            opacity: 0; /* Başlangıçta gizli */
+        }
+
+        .ozlem-sozu {
+            font-size: 48px;
+            font-style: italic;
+            border: 2px solid #00ff00;
+            padding: 15px 30px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.7), 0 0 25px rgba(0, 255, 0, 0.5);
+            margin-bottom: 20px;
+            opacity: 0; /* Başlangıçta gizli */
+        }
+        
+        #ataturk-resim {
+            /* LÜTFEN RESİM DOSYASININ ADININ DOĞRU OLDUĞUNDAN EMİN OLUN */
+            max-width: 90%;
+            max-height: 50vh; /* Ekran yüksekliğinin %50'si */
+            height: auto;
+            margin-top: 30px;
+            border: 3px solid #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+            opacity: 0; /* Başlangıçta gizli */
+            animation: fadeIn 2s forwards;
+            animation-delay: 4s; /* Metin ve saatten sonra belirsin */
+        }
+
+        .titreme-efekti {
+            animation: titreme 0.1s ease-in-out 0s 5; /* 5 kez titrer */
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body onload="baslangicEfekti()">
+
+    <p class="metin" id="metin1">Vakit Durur...</p>
+    <p class="saat" id="saatGosterim">09:05</p>
+    <p class="metin" id="metin2">.</p>
+
+    <div class="ozlem-sozu" id="ozlemSozu">
+        <br>
+        10 Kasım 1881-1938<br>
+      
+    </div>
+
+    <img id="ataturk-resim" src="IMG_20251109_162439.jpg" alt="10 Kasım " />
+
+    <script>
+        function baslangicEfekti() {
+            const metin1 = document.getElementById('metin1');
+            const saatGosterim = document.getElementById('saatGosterim');
+            const metin2 = document.getElementById('metin2');
+            const ozlemSozu = document.getElementById('ozlemSozu');
+            const ataturkResim = document.getElementById('ataturk-resim');
+
+            // İlk metin belirir
+            setTimeout(() => {
+                metin1.style.animation = 'fadeIn 1.5s forwards';
+            }, 500);
+
+            // Saat belirir
+            setTimeout(() => {
+                saatGosterim.style.animation = 'fadeIn 1.5s forwards';
+            }, 2000); // 2 saniye sonra
+
+            // Titreme efekti (09:05 saygı duruşu)
+            setTimeout(() => {
+                document.body.classList.add('titreme-efekti');
+                setTimeout(() => {
+                    document.body.classList.remove('titreme-efekti');
+                }, 500); // Titreme 0.5 saniye sürer
+            }, 3500); // Saatten sonra kısa bir bekleyiş
+
+            // İkinci metin belirir
+            setTimeout(() => {
+                metin2.style.animation = 'fadeIn 1.5s forwards';
+            }, 4500); // Titremeden sonra
+
+            // Özlem sözü belirir
+            setTimeout(() => {
+                ozlemSozu.style.animation = 'fadeIn 2s forwards';
+            }, 6000); // Daha sonra
+
+            // Resim belirir
+            setTimeout(() => {
+                ataturkResim.style.animation = 'fadeIn 2s forwards';
+            }, 8000); // En son
+        }
+    </script>
+
+</body>
+</html>
